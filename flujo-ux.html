@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthPro · Flujo UX — Registro de consulta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/primeicons/primeicons.css">
+  <style>
+    :root {
+      --hp-primary-100: #757BC8;
+      --hp-primary-200: #8288D4;
+      --hp-primary-300: #8E94F2;
+      --hp-primary-400: #9BA1F5;
+      --hp-primary-500: #A8AEF7;
+      --hp-primary-700: #C2C8FB;
+      --hp-primary-900: #DCE1FE;
+      --hp-primary-1000: #E0C3FD;
+      --hp-error:   #FF686B;
+      --hp-warning: #FFEF9F;
+      --hp-success: #7BF18A;
+      --hp-neutral-0:   #FFFFFF;
+      --hp-neutral-100: #F5F4FA;
+      --hp-neutral-200: #E8E6F0;
+      --hp-neutral-300: #A099B8;
+      --hp-neutral-400: #6B6385;
+      --hp-neutral-500: #1E1B2E;
+      --hp-font: 'Roboto Flex', sans-serif;
+      --hp-radius-sm: 4px;
+      --hp-radius-md: 8px;
+      --hp-radius-lg: 12px;
+      --hp-radius-xl: 16px;
+      --hp-radius-full: 9999px;
+      --hp-shadow-sm: 0 1px 3px rgba(30,27,46,.08), 0 1px 2px rgba(30,27,46,.04);
+      --hp-shadow-md: 0 4px 12px rgba(30,27,46,.10), 0 2px 4px rgba(30,27,46,.06);
+      --hp-shadow-lg: 0 10px 30px rgba(30,27,46,.12), 0 4px 8px rgba(30,27,46,.06);
+      --hp-shadow-xl: 0 20px 40px rgba(30,27,46,.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: var(--hp-font);
+      background: #13111E;
+      color: var(--hp-neutral-500);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── SHELL ─────────────────────────────── */
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── TOP BAR ───────────────────────────── */
+    .topbar {
+      flex-shrink: 0;
+      height: 52px;
+      background: rgba(255,255,255,.04);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar__logo {
+      width: 30px; height: 30px;
+      background: var(--hp-primary-100);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 13px;
+      letter-spacing: -.5px;
+    }
+    .topbar__name {
+      font-size: 15px; font-weight: 700;
+      color: #fff; letter-spacing: -.3px;
+    }
+    .topbar__subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,.35);
+      font-weight: 400;
+    }
+    .topbar__center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      transition: all .3s ease;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--hp-primary-300);
+      width: 24px;
+      border-radius: 4px;
+    }
+    .step-dot.done {
+      background: var(--hp-success);
+      opacity: .7;
+    }
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar__step-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+    }
+    .topbar__step-label span {
+      color: rgba(255,255,255,.8);
+      font-weight: 600;
+    }
+    .topbar__back {
+      background: none;
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.5);
+      border-radius: var(--hp-radius-sm);
+      padding: 5px 12px;
+      font-family: var(--hp-font);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: all .15s;
+    }
+    .topbar__back:hover {
+      border-color: rgba(255,255,255,.25);
+      color: rgba(255,255,255,.8);
+    }
+
+    /* ── STAGE ─────────────────────────────── */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient glow */
+    .stage::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(117,123,200,.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* ── SCREEN WRAPPER ────────────────────── */
+    .screen-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 860px;
+      animation: screenIn .35s cubic-bezier(.4,0,.2,1);
+    }
+    .screen-wrap.active { display: flex; }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(12px) scale(.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .screen-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,.3);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .screen-label::before, .screen-label::after {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ── DEVICE FRAME ──────────────────────── */
+    .device {
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-xl);
+      box-shadow: var(--hp-shadow-xl), 0 0 0 1px rgba(255,255,255,.06);
+      width: 100%;
+      max-width: 780px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── APP NAVBAR ────────────────────────── */
+    .app-navbar {
+      background: var(--hp-neutral-0);
+      border-bottom: 1px solid var(--hp-neutral-200);
+      box-shadow: var(--hp-shadow-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      height: 52px;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .app-navbar__brand {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .app-navbar__logo {
+      width: 28px; height: 28px;
+      background: var(--hp-primary-100);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 12px;
+    }
+    .app-navbar__name {
+      font-size: 14px; font-weight: 700;
+      color: var(--hp-neutral-500);
+    }
+    .app-navbar__links {
+      display: flex; gap: 2px; flex: 1;
+    }
+    .app-navbar__link {
+      padding: 6px 12px;
+      border-radius: var(--hp-radius-sm);
+      font-size: 13px;
+      color: var(--hp-neutral-400);
+    }
+    .app-navbar__link--active {
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      font-weight: 500;
+    }
+    .app-navbar__actions {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .app-avatar {
+      width: 32px; height: 32px;
+      background: var(--hp-primary-1000);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--hp-primary-100);
+      font-weight: 700; font-size: 12px;
+    }
+
+    /* ── APP LAYOUT (sidebar + content) ───── */
+    .app-layout {
+      display: flex;
+      min-height: 380px;
+      max-height: 480px;
+    }
+
+    /* ── APP SIDEBAR ───────────────────────── */
+    .app-sidebar {
+      width: 180px;
+      flex-shrink: 0;
+      background: var(--hp-neutral-0);
+      border-right: 1px solid var(--hp-neutral-200);
+      padding: 12px 10px;
+    }
+    .app-sidebar__section {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--hp-neutral-300);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 0 10px;
+      margin: 10px 0 4px;
+    }
+    .app-sidebar__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--hp-radius-sm);
+      font-size: 12px;
+      color: var(--hp-neutral-400);
+      cursor: default;
+    }
+    .app-sidebar__item--active {
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      font-weight: 500;
+    }
+    .app-sidebar__item i { font-size: 13px; }
+
+    /* ── CONTENT AREA ──────────────────────── */
+    .app-content {
+      flex: 1;
+      background: var(--hp-neutral-100);
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .app-content::-webkit-scrollbar { width: 3px; }
+    .app-content::-webkit-scrollbar-thumb { background: var(--hp-neutral-200); }
+
+    /* ── PAGE HEADER ───────────────────────── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .page-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--hp-neutral-500);
+    }
+    .page-subtitle {
+      font-size: 12px;
+      color: var(--hp-neutral-400);
+      margin-top: 2px;
+    }
+
+    /* ── BREADCRUMB ────────────────────────── */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--hp-neutral-400);
+      margin-bottom: 14px;
+    }
+    .breadcrumb__sep { color: var(--hp-neutral-200); }
+    .breadcrumb__active { color: var(--hp-primary-100); font-weight: 500; }
+
+    /* ── PROGRESS STEPS (in-app) ───────────── */
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-md);
+      border: 1px solid var(--hp-neutral-200);
+      padding: 12px 16px;
+      gap: 0;
+    }
+    .prog-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .prog-step__circle {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--hp-neutral-100);
+      border: 2px solid var(--hp-neutral-200);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      color: var(--hp-neutral-300);
+      flex-shrink: 0;
+    }
+    .prog-step__circle--active {
+      background: var(--hp-primary-100);
+      border-color: var(--hp-primary-100);
+      color: #fff;
+    }
+    .prog-step__circle--done {
+      background: var(--hp-success);
+      border-color: var(--hp-success);
+      color: #fff;
+    }
+    .prog-step__label { font-size: 11px; color: var(--hp-neutral-300); }
+    .prog-step__label--active { color: var(--hp-neutral-500); font-weight: 600; }
+    .prog-step__label--done { color: var(--hp-neutral-400); }
+    .prog-connector {
+      height: 2px;
+      flex: 1;
+      background: var(--hp-neutral-200);
+      margin: 0 8px;
+    }
+    .prog-connector--done { background: var(--hp-success); }
+
+    /* ── FORM CARD ─────────────────────────── */
+    .form-card {
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-lg);
+      border: 1px solid var(--hp-neutral-200);
+      overflow: hidden;
+    }
+    .form-card__header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hp-neutral-200);
+      display: flex; align-items: center; gap: 10px;
+      background: var(--hp-neutral-0);
+    }
+    .form-card__icon {
+      width: 30px; height: 30px;
+      background: var(--hp-primary-1000);
+      border-radius: var(--hp-radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--hp-primary-100);
+      font-size: 14px;
+    }
+    .form-card__title {
+      font-size: 14px; font-weight: 600;
+      color: var(--hp-neutral-500);
+    }
+    .form-card__subtitle {
+      font-size: 11px; color: var(--hp-neutral-400);
+    }
+    .form-card__body { padding: 16px 18px; }
+
+    /* ── FORM ELEMENTS ─────────────────────── */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-row--1 { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 3px; }
+    .form-label {
+      font-size: 11px; font-weight: 500;
+      color: var(--hp-neutral-500);
+    }
+    .form-label .required { color: var(--hp-error); }
+    .form-input {
+      border: 1px solid var(--hp-neutral-200);
+      border-radius: var(--hp-radius-sm);
+      padding: 7px 10px;
+      font-family: var(--hp-font);
+      font-size: 12px;
+      color: var(--hp-neutral-500);
+      min-height: 34px;
+      outline: none;
+      background: var(--hp-neutral-0);
+    }
+    .form-input--focus {
+      border-color: var(--hp-primary-300);
+      box-shadow: 0 0 0 2px rgba(142,148,242,.15);
+    }
+    .form-input--filled { background: var(--hp-neutral-0); color: var(--hp-neutral-500); }
+    .form-input--error { border-color: var(--hp-error); }
+    .form-input--success { border-color: var(--hp-success); }
+    .form-input--disabled { background: var(--hp-neutral-100); color: var(--hp-neutral-300); }
+    .form-select {
+      border: 1px solid var(--hp-neutral-200);
+      border-radius: var(--hp-radius-sm);
+      padding: 7px 10px;
+      font-family: var(--hp-font);
+      font-size: 12px;
+      color: var(--hp-neutral-500);
+      min-height: 34px;
+      background: var(--hp-neutral-0);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236B6385' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .form-select--filled { color: var(--hp-neutral-500); }
+    .form-textarea {
+      border: 1px solid var(--hp-neutral-200);
+      border-radius: var(--hp-radius-sm);
+      padding: 7px 10px;
+      font-family: var(--hp-font);
+      font-size: 12px;
+      color: var(--hp-neutral-500);
+      resize: none;
+      height: 64px;
+      outline: none;
+    }
+    .form-helper { font-size: 10px; color: var(--hp-neutral-300); }
+    .form-helper--error { color: var(--hp-error); }
+
+    .check-group { display: flex; flex-direction: column; gap: 6px; }
+    .check-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--hp-neutral-500);
+    }
+    .check-box {
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--hp-neutral-200);
+      border-radius: 3px;
+      background: var(--hp-neutral-0);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .check-box--checked {
+      background: var(--hp-primary-100);
+      border-color: var(--hp-primary-100);
+      color: #fff;
+      font-size: 9px;
+    }
+    .radio-group { display: flex; gap: 16px; }
+    .radio-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--hp-neutral-500);
+    }
+    .radio-dot {
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--hp-neutral-200);
+      border-radius: 50%;
+      background: var(--hp-neutral-0);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .radio-dot--selected {
+      border-color: var(--hp-primary-100);
+    }
+    .radio-dot--selected::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--hp-primary-100);
+    }
+
+    /* ── FORM FOOTER ───────────────────────── */
+    .form-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--hp-neutral-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--hp-neutral-0);
+    }
+    .form-footer__left { font-size: 11px; color: var(--hp-neutral-300); }
+
+    /* ── BUTTONS ───────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--hp-radius-md);
+      border: none;
+      font-family: var(--hp-font);
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      min-height: 34px;
+    }
+    .btn--primary {
+      background: var(--hp-primary-100);
+      color: #fff;
+    }
+    .btn--primary:hover { background: var(--hp-primary-200); box-shadow: var(--hp-shadow-md); }
+    .btn--ghost {
+      background: transparent;
+      color: var(--hp-neutral-400);
+      border: 1px solid var(--hp-neutral-200);
+    }
+    .btn--ghost:hover { background: var(--hp-neutral-100); color: var(--hp-primary-100); }
+    .btn--success {
+      background: #2D7A36;
+      color: #fff;
+    }
+    .btn--sm { padding: 5px 12px; font-size: 11px; min-height: 28px; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ── ALERTS ────────────────────────────── */
+    .alert {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--hp-radius-md);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .alert--warning { background: #FFFBEA; border-left: 3px solid var(--hp-warning); }
+    .alert--error   { background: #FDECEA; border-left: 3px solid var(--hp-error); }
+    .alert--success { background: #EDFFF0; border-left: 3px solid var(--hp-success); }
+    .alert--info    { background: var(--hp-primary-1000); border-left: 3px solid var(--hp-primary-300); }
+    .alert__icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+    .alert__title { font-weight: 600; color: var(--hp-neutral-500); margin-bottom: 2px; }
+    .alert__desc  { color: var(--hp-neutral-400); line-height: 1.4; }
+
+    /* ── PATIENT BADGE ─────────────────────── */
+    .patient-badge {
+      background: var(--hp-neutral-0);
+      border: 1px solid var(--hp-neutral-200);
+      border-radius: var(--hp-radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--hp-shadow-sm);
+    }
+    .patient-badge__avatar {
+      width: 40px; height: 40px;
+      background: var(--hp-primary-1000);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
+      color: var(--hp-primary-100);
+      flex-shrink: 0;
+    }
+    .patient-badge__name { font-size: 14px; font-weight: 600; color: var(--hp-neutral-500); }
+    .patient-badge__meta { font-size: 11px; color: var(--hp-neutral-400); margin-top: 2px; }
+    .patient-badge__tags { display: flex; gap: 6px; margin-top: 4px; }
+    .patient-tag {
+      font-size: 10px; font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--hp-radius-full);
+    }
+    .patient-tag--allergy { background: #FDECEA; color: var(--hp-error); }
+    .patient-tag--chronic { background: var(--hp-primary-1000); color: var(--hp-primary-100); }
+
+    /* ── VITAL SIGNS GRID ──────────────────── */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vital-card {
+      background: var(--hp-neutral-100);
+      border-radius: var(--hp-radius-md);
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--hp-neutral-200);
+    }
+    .vital-card--alert { background: #FDECEA; border-color: var(--hp-error); }
+    .vital-card__label { font-size: 9px; color: var(--hp-neutral-400); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+    .vital-card__value { font-size: 18px; font-weight: 700; color: var(--hp-neutral-500); margin: 2px 0; }
+    .vital-card__value--alert { color: var(--hp-error); }
+    .vital-card__unit { font-size: 9px; color: var(--hp-neutral-300); }
+
+    /* ── SUMMARY CARD ──────────────────────── */
+    .summary-section {
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-lg);
+      border: 1px solid var(--hp-neutral-200);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .summary-section__head {
+      background: var(--hp-primary-1000);
+      padding: 8px 14px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--hp-primary-100);
+    }
+    .summary-row {
+      display: flex;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--hp-neutral-100);
+      font-size: 12px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row__label { width: 40%; color: var(--hp-neutral-400); }
+    .summary-row__value { flex: 1; color: var(--hp-neutral-500); font-weight: 500; }
+    .summary-row__value--alert { color: var(--hp-error); font-weight: 600; }
+
+    /* ── SUCCESS SCREEN ────────────────────── */
+    .success-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+      min-height: 380px;
+      background: var(--hp-neutral-100);
+    }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: rgba(123,241,138,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      animation: popIn .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-icon i { font-size: 36px; color: #2D7A36; }
+    .success-title { font-size: 22px; font-weight: 700; color: var(--hp-neutral-500); margin-bottom: 8px; }
+    .success-desc  { font-size: 14px; color: var(--hp-neutral-400); line-height: 1.6; margin-bottom: 8px; }
+    .success-id {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--hp-primary-100);
+      background: var(--hp-primary-1000);
+      padding: 6px 16px;
+      border-radius: var(--hp-radius-full);
+      margin-bottom: 24px;
+    }
+    .success-actions { display: flex; gap: 12px; justify-content: center; }
+
+    /* ── BOTTOM NAV ────────────────────────── */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: var(--hp-neutral-0);
+      border-top: 1px solid var(--hp-neutral-200);
+      flex-shrink: 0;
+    }
+    .bottom-nav__info {
+      font-size: 11px; color: var(--hp-neutral-400);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .bottom-nav__info i { font-size: 13px; color: var(--hp-primary-300); }
+
+    /* ── BOTTOM CONTROL BAR (outside device) ─ */
+    .control-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .ctrl-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 20px;
+      border-radius: var(--hp-radius-md);
+      border: none;
+      font-family: var(--hp-font);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .ctrl-btn--primary {
+      background: var(--hp-primary-100);
+      color: #fff;
+    }
+    .ctrl-btn--primary:hover { background: var(--hp-primary-200); box-shadow: 0 4px 16px rgba(117,123,200,.4); }
+    .ctrl-btn--ghost {
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.5);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .ctrl-btn--ghost:hover { background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); }
+    .ctrl-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .ctrl-step-info {
+      font-size: 11px; color: rgba(255,255,255,.3);
+      min-width: 80px; text-align: center;
+    }
+    .ctrl-step-info span { color: rgba(255,255,255,.7); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar__brand">
+      <div class="topbar__logo">HP</div>
+      <div>
+        <div class="topbar__name">HealthPro</div>
+        <div class="topbar__subtitle">Flujo UX · Registro de consulta</div>
+      </div>
+    </div>
+    <div class="topbar__center" id="stepDots"></div>
+    <div class="topbar__right">
+      <span class="topbar__step-label">Paso <span id="stepNum">1</span> de <span id="stepTotal">6</span></span>
+      <a href="docs.html" class="topbar__back">
+        <i class="pi pi-arrow-left"></i> Docs
+      </a>
+    </div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <!-- ══════════════════════════════════
+         PANTALLA 1 — DASHBOARD / PUNTO DE ENTRADA
+    ══════════════════════════════════ -->
+    <div class="screen-wrap active" id="screen-1">
+      <div class="screen-label">Pantalla 1 · Dashboard</div>
+      <div class="device">
+        <!-- Navbar -->
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link app-navbar__link--active">Inicio</span>
+            <span class="app-navbar__link">Pacientes</span>
+            <span class="app-navbar__link">Citas</span>
+            <span class="app-navbar__link">Reportes</span>
+          </div>
+          <div class="app-navbar__actions">
+            <span style="font-size:12px;color:var(--hp-neutral-400)">Dr. Ramírez</span>
+            <div class="app-avatar">DR</div>
+          </div>
+        </div>
+        <!-- Layout -->
+        <div class="app-layout">
+          <!-- Sidebar -->
+          <div class="app-sidebar">
+            <div class="app-sidebar__section">Principal</div>
+            <div class="app-sidebar__item app-sidebar__item--active"><i class="pi pi-home"></i> Dashboard</div>
+            <div class="app-sidebar__item"><i class="pi pi-user"></i> Pacientes</div>
+            <div class="app-sidebar__item"><i class="pi pi-calendar"></i> Citas</div>
+            <div class="app-sidebar__section">Clínico</div>
+            <div class="app-sidebar__item"><i class="pi pi-file"></i> Historias</div>
+            <div class="app-sidebar__item"><i class="pi pi-heart"></i> Signos vitales</div>
+            <div class="app-sidebar__section">Sistema</div>
+            <div class="app-sidebar__item"><i class="pi pi-cog"></i> Configuración</div>
+          </div>
+          <!-- Content -->
+          <div class="app-content">
+            <div class="page-header">
+              <div>
+                <div class="page-title">Buenos días, Dr. Ramírez</div>
+                <div class="page-subtitle">Martes, 20 de mayo 2025 · 8 citas pendientes hoy</div>
+              </div>
+              <button class="btn btn--primary" onclick="goTo(2)" style="animation: pulse 2s infinite">
+                <i class="pi pi-plus"></i> Nueva consulta
+              </button>
+            </div>
+
+            <!-- Stats row -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+              <div style="background:var(--hp-neutral-0);border:1px solid var(--hp-neutral-200);border-radius:var(--hp-radius-md);padding:12px;">
+                <div style="font-size:10px;color:var(--hp-neutral-400);font-weight:500;margin-bottom:4px">CITAS HOY</div>
+                <div style="font-size:22px;font-weight:700;color:var(--hp-neutral-500)">8</div>
+                <div style="font-size:10px;color:var(--hp-neutral-300)">3 completadas</div>
+              </div>
+              <div style="background:var(--hp-neutral-0);border:1px solid var(--hp-neutral-200);border-radius:var(--hp-radius-md);padding:12px;">
+                <div style="font-size:10px;color:var(--hp-neutral-400);font-weight:500;margin-bottom:4px">PACIENTES</div>
+                <div style="font-size:22px;font-weight:700;color:var(--hp-neutral-500)">142</div>
+                <div style="font-size:10px;color:var(--hp-neutral-300)">+3 este mes</div>
+              </div>
+              <div style="background:#FDECEA;border:1px solid #FFBDBE;border-radius:var(--hp-radius-md);padding:12px;">
+                <div style="font-size:10px;color:#7A1F1F;font-weight:500;margin-bottom:4px">ALERTAS</div>
+                <div style="font-size:22px;font-weight:700;color:var(--hp-error)">2</div>
+                <div style="font-size:10px;color:#7A1F1F">Requieren atención</div>
+              </div>
+              <div style="background:#EDFFF0;border:1px solid #B2F5BB;border-radius:var(--hp-radius-md);padding:12px;">
+                <div style="font-size:10px;color:#1A6B26;font-weight:500;margin-bottom:4px">COMPLETADAS</div>
+                <div style="font-size:22px;font-weight:700;color:#2D7A36">3</div>
+                <div style="font-size:10px;color:#1A6B26">Hoy</div>
+              </div>
+            </div>
+
+            <!-- Citas del día -->
+            <div style="background:var(--hp-neutral-0);border:1px solid var(--hp-neutral-200);border-radius:var(--hp-radius-md);overflow:hidden">
+              <div style="padding:10px 14px;border-bottom:1px solid var(--hp-neutral-200);font-size:12px;font-weight:600;color:var(--hp-neutral-500);display:flex;justify-content:space-between;align-items:center">
+                Próximas citas
+                <span style="font-size:11px;color:var(--hp-primary-100);font-weight:500">Ver todas</span>
+              </div>
+              <div style="display:grid;grid-template-columns:60px 1fr auto;align-items:center;padding:10px 14px;border-bottom:1px solid var(--hp-neutral-100);gap:10px">
+                <div style="font-size:12px;font-weight:700;color:var(--hp-primary-100);text-align:center;background:var(--hp-primary-1000);border-radius:var(--hp-radius-sm);padding:6px 4px">09:00<br><span style="font-size:9px;font-weight:400;color:var(--hp-primary-200)">AM</span></div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--hp-neutral-500)">María García López</div><div style="font-size:11px;color:var(--hp-neutral-400)">Control diabetes · ID PAC-0391</div></div>
+                <span style="font-size:10px;background:#FFFBEA;color:#7A5800;padding:3px 8px;border-radius:var(--hp-radius-full);font-weight:500">Pendiente</span>
+              </div>
+              <div style="display:grid;grid-template-columns:60px 1fr auto;align-items:center;padding:10px 14px;border-bottom:1px solid var(--hp-neutral-100);gap:10px">
+                <div style="font-size:12px;font-weight:700;color:var(--hp-primary-100);text-align:center;background:var(--hp-primary-1000);border-radius:var(--hp-radius-sm);padding:6px 4px">10:30<br><span style="font-size:9px;font-weight:400;color:var(--hp-primary-200)">AM</span></div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--hp-neutral-500)">Carlos López Vega</div><div style="font-size:11px;color:var(--hp-neutral-400)">Consulta general · ID PAC-0284</div></div>
+                <span style="font-size:10px;background:#EDFFF0;color:#1A6B26;padding:3px 8px;border-radius:var(--hp-radius-full);font-weight:500">Confirmada</span>
+              </div>
+              <div style="display:grid;grid-template-columns:60px 1fr auto;align-items:center;padding:10px 14px;gap:10px">
+                <div style="font-size:12px;font-weight:700;color:var(--hp-primary-100);text-align:center;background:var(--hp-primary-1000);border-radius:var(--hp-radius-sm);padding:6px 4px">11:00<br><span style="font-size:9px;font-weight:400;color:var(--hp-primary-200)">AM</span></div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--hp-neutral-500)">Ana Martínez Roa</div><div style="font-size:11px;color:var(--hp-neutral-400)">Primera consulta · ID PAC-0512</div></div>
+                <span style="font-size:10px;background:var(--hp-neutral-100);color:var(--hp-neutral-400);padding:3px 8px;border-radius:var(--hp-radius-full);font-weight:500">Programada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Bottom nav -->
+        <div class="bottom-nav">
+          <div class="bottom-nav__info">
+            <i class="pi pi-info-circle"></i>
+            Haz clic en <strong style="color:var(--hp-primary-100);margin:0 3px">"Nueva consulta"</strong> para iniciar el registro
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="goTo(2)">
+            Nueva consulta <i class="pi pi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANTALLA 2 — SELECCIÓN DE PACIENTE
+    ══════════════════════════════════ -->
+    <div class="screen-wrap" id="screen-2">
+      <div class="screen-label">Pantalla 2 · Selección de paciente</div>
+      <div class="device">
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link">Inicio</span>
+            <span class="app-navbar__link app-navbar__link--active">Nueva consulta</span>
+          </div>
+          <div class="app-navbar__actions">
+            <div class="app-avatar">DR</div>
+          </div>
+        </div>
+        <div class="app-layout">
+          <div class="app-sidebar">
+            <div class="app-sidebar__section">Principal</div>
+            <div class="app-sidebar__item"><i class="pi pi-home"></i> Dashboard</div>
+            <div class="app-sidebar__item app-sidebar__item--active"><i class="pi pi-plus"></i> Nueva consulta</div>
+            <div class="app-sidebar__item"><i class="pi pi-user"></i> Pacientes</div>
+          </div>
+          <div class="app-content">
+            <div class="breadcrumb">
+              <span>Inicio</span>
+              <span class="breadcrumb__sep">›</span>
+              <span class="breadcrumb__active">Nueva consulta</span>
+            </div>
+
+            <!-- Progress steps -->
+            <div class="progress-steps">
+              <div class="prog-step">
+                <div class="prog-step__circle prog-step__circle--active">1</div>
+                <span class="prog-step__label prog-step__label--active">Paciente</span>
+              </div>
+              <div class="prog-connector"></div>
+              <div class="prog-step">
+                <div class="prog-step__circle">2</div>
+                <span class="prog-step__label">Motivo</span>
+              </div>
+              <div class="prog-connector"></div>
+              <div class="prog-step">
+                <div class="prog-step__circle">3</div>
+                <span class="prog-step__label">Signos vitales</span>
+              </div>
+              <div class="prog-connector"></div>
+              <div class="prog-step">
+                <div class="prog-step__circle">4</div>
+                <span class="prog-step__label">Diagnóstico</span>
+              </div>
+            </div>
+
+            <!-- Buscar paciente -->
+            <div class="form-card">
+              <div class="form-card__header">
+                <div class="form-card__icon"><i class="pi pi-search"></i></div>
+                <div>
+                  <div class="form-card__title">Buscar paciente</div>
+                  <div class="form-card__subtitle">Ingresa nombre, cédula o ID del paciente</div>
+                </div>
+              </div>
+              <div class="form-card__body">
+                <div class="form-row form-row--1" style="margin-bottom:14px">
+                  <div class="form-group">
+                    <label class="form-label">Buscar por nombre o cédula</label>
+                    <div style="position:relative">
+                      <input class="form-input form-input--focus" value="María García" style="padding-left:30px;width:100%">
+                      <i class="pi pi-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--hp-neutral-300)"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Resultado de búsqueda -->
+                <div style="border:1px solid var(--hp-neutral-200);border-radius:var(--hp-radius-md);overflow:hidden">
+                  <div style="padding:8px 12px;background:var(--hp-neutral-100);font-size:11px;font-weight:500;color:var(--hp-neutral-400)">2 resultados encontrados</div>
+                  <div style="display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid var(--hp-neutral-100);background:var(--hp-primary-1000);border-left:3px solid var(--hp-primary-100);gap:10px">
+                    <div style="width:32px;height:32px;background:var(--hp-primary-1000);border:2px solid var(--hp-primary-300);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--hp-primary-100);flex-shrink:0">MG</div>
+                    <div style="flex:1">
+                      <div style="font-size:13px;font-weight:600;color:var(--hp-neutral-500)">María García López</div>
+                      <div style="font-size:11px;color:var(--hp-neutral-400)">CC: 43.521.890 · 47 años · ID: PAC-0391</div>
+                    </div>
+                    <div style="display:flex;gap:4px">
+                      <span style="font-size:9px;background:#FDECEA;color:var(--hp-error);padding:2px 6px;border-radius:var(--hp-radius-full);font-weight:500">Alergia</span>
+                      <span style="font-size:9px;background:var(--hp-primary-1000);color:var(--hp-primary-100);padding:2px 6px;border-radius:var(--hp-radius-full);font-weight:500">Crónico</span>
+                    </div>
+                    <i class="pi pi-check-circle" style="color:var(--hp-primary-100);font-size:16px"></i>
+                  </div>
+                  <div style="display:flex;align-items:center;padding:10px 12px;gap:10px">
+                    <div style="width:32px;height:32px;background:var(--hp-neutral-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--hp-neutral-400);flex-shrink:0">MR</div>
+                    <div style="flex:1">
+                      <div style="font-size:13px;font-weight:500;color:var(--hp-neutral-500)">María García Roa</div>
+                      <div style="font-size:11px;color:var(--hp-neutral-400)">CC: 52.300.114 · 33 años · ID: PAC-0288</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Alerta de alergia -->
+                <div class="alert alert--warning" style="margin-top:12px;margin-bottom:0">
+                  <i class="pi pi-exclamation-triangle alert__icon" style="color:#CCAA00"></i>
+                  <div>
+                    <div class="alert__title">Alergia registrada</div>
+                    <div class="alert__desc">Penicilina · Aspirina — Verificar antes de prescribir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-footer">
+                <span class="form-footer__left"><i class="pi pi-user-plus" style="margin-right:4px"></i>¿Paciente nuevo? <span style="color:var(--hp-primary-100);cursor:pointer">Registrar aquí</span></span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn--ghost" onclick="goTo(1)"><i class="pi pi-arrow-left"></i> Atrás</button>
+                  <button class="btn btn--primary" onclick="goTo(3)">Continuar <i class="pi pi-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANTALLA 3 — MOTIVO DE CONSULTA
+    ══════════════════════════════════ -->
+    <div class="screen-wrap" id="screen-3">
+      <div class="screen-label">Pantalla 3 · Motivo de consulta</div>
+      <div class="device">
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link app-navbar__link--active">Nueva consulta</span>
+          </div>
+          <div class="app-navbar__actions"><div class="app-avatar">DR</div></div>
+        </div>
+        <div class="app-layout">
+          <div class="app-sidebar">
+            <div class="app-sidebar__section">Principal</div>
+            <div class="app-sidebar__item app-sidebar__item--active"><i class="pi pi-plus"></i> Nueva consulta</div>
+            <div class="app-sidebar__item"><i class="pi pi-user"></i> Pacientes</div>
+          </div>
+          <div class="app-content">
+            <div class="breadcrumb">
+              <span>Inicio</span><span class="breadcrumb__sep">›</span>
+              <span>Nueva consulta</span><span class="breadcrumb__sep">›</span>
+              <span class="breadcrumb__active">Motivo</span>
+            </div>
+            <div class="progress-steps">
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Paciente</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--active">2</div><span class="prog-step__label prog-step__label--active">Motivo</span></div>
+              <div class="prog-connector"></div>
+              <div class="prog-step"><div class="prog-step__circle">3</div><span class="prog-step__label">Signos vitales</span></div>
+              <div class="prog-connector"></div>
+              <div class="prog-step"><div class="prog-step__circle">4</div><span class="prog-step__label">Diagnóstico</span></div>
+            </div>
+
+            <!-- Patient badge -->
+            <div class="patient-badge">
+              <div class="patient-badge__avatar">MG</div>
+              <div style="flex:1">
+                <div class="patient-badge__name">María García López</div>
+                <div class="patient-badge__meta">CC: 43.521.890 · 47 años · ID: PAC-0391</div>
+                <div class="patient-badge__tags">
+                  <span class="patient-tag patient-tag--allergy"><i class="pi pi-exclamation-circle" style="font-size:9px"></i> Penicilina</span>
+                  <span class="patient-tag patient-tag--chronic">Diabetes tipo 2</span>
+                  <span class="patient-tag patient-tag--chronic">Hipertensión</span>
+                </div>
+              </div>
+              <button class="btn btn--ghost btn--sm">Cambiar</button>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card__header">
+                <div class="form-card__icon"><i class="pi pi-file"></i></div>
+                <div>
+                  <div class="form-card__title">Motivo de consulta</div>
+                  <div class="form-card__subtitle">Tipo de consulta y descripción del motivo</div>
+                </div>
+              </div>
+              <div class="form-card__body">
+                <div class="form-row" style="margin-bottom:10px">
+                  <div class="form-group">
+                    <label class="form-label">Tipo de consulta <span class="required">*</span></label>
+                    <select class="form-select form-select--filled">
+                      <option selected>Control crónico</option>
+                      <option>Consulta general</option>
+                      <option>Urgencias</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Fecha y hora</label>
+                    <input class="form-input form-input--filled" value="20/05/2025  09:00 AM">
+                  </div>
+                </div>
+                <div class="form-row form-row--1" style="margin-bottom:10px">
+                  <div class="form-group">
+                    <label class="form-label">Motivo principal <span class="required">*</span></label>
+                    <textarea class="form-textarea">Control trimestral de diabetes tipo 2. Paciente refiere episodios de hipoglucemia leves en las últimas 2 semanas.</textarea>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom:4px">
+                  <div class="form-group">
+                    <label class="form-label">Médico tratante</label>
+                    <input class="form-input form-input--filled" value="Dr. Carlos Ramírez">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Especialidad</label>
+                    <select class="form-select form-select--filled">
+                      <option selected>Medicina general</option>
+                      <option>Endocrinología</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-footer">
+                <span class="form-footer__left">Campos con <span style="color:var(--hp-error)">*</span> son obligatorios</span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn--ghost" onclick="goTo(2)"><i class="pi pi-arrow-left"></i> Atrás</button>
+                  <button class="btn btn--primary" onclick="goTo(4)">Continuar <i class="pi pi-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANTALLA 4 — SIGNOS VITALES
+    ══════════════════════════════════ -->
+    <div class="screen-wrap" id="screen-4">
+      <div class="screen-label">Pantalla 4 · Signos vitales</div>
+      <div class="device">
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link app-navbar__link--active">Nueva consulta</span>
+          </div>
+          <div class="app-navbar__actions"><div class="app-avatar">DR</div></div>
+        </div>
+        <div class="app-layout">
+          <div class="app-sidebar">
+            <div class="app-sidebar__section">Principal</div>
+            <div class="app-sidebar__item app-sidebar__item--active"><i class="pi pi-plus"></i> Nueva consulta</div>
+            <div class="app-sidebar__item"><i class="pi pi-user"></i> Pacientes</div>
+          </div>
+          <div class="app-content">
+            <div class="breadcrumb">
+              <span>Inicio</span><span class="breadcrumb__sep">›</span>
+              <span>Nueva consulta</span><span class="breadcrumb__sep">›</span>
+              <span class="breadcrumb__active">Signos vitales</span>
+            </div>
+            <div class="progress-steps">
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Paciente</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Motivo</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--active">3</div><span class="prog-step__label prog-step__label--active">Signos vitales</span></div>
+              <div class="prog-connector"></div>
+              <div class="prog-step"><div class="prog-step__circle">4</div><span class="prog-step__label">Diagnóstico</span></div>
+            </div>
+
+            <div class="patient-badge" style="margin-bottom:10px">
+              <div class="patient-badge__avatar">MG</div>
+              <div>
+                <div class="patient-badge__name">María García López</div>
+                <div class="patient-badge__meta">Control crónico · 20/05/2025 09:00 AM</div>
+              </div>
+            </div>
+
+            <!-- Alert glucosa alta -->
+            <div class="alert alert--error" style="margin-bottom:10px">
+              <i class="pi pi-exclamation-circle alert__icon" style="color:var(--hp-error)"></i>
+              <div>
+                <div class="alert__title">Glucosa fuera de rango</div>
+                <div class="alert__desc">Valor registrado (340 mg/dL) supera el umbral crítico. Rango normal: 70–130 mg/dL.</div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card__header">
+                <div class="form-card__icon"><i class="pi pi-heart"></i></div>
+                <div>
+                  <div class="form-card__title">Signos vitales</div>
+                  <div class="form-card__subtitle">Registra las mediciones tomadas en consulta</div>
+                </div>
+              </div>
+              <div class="form-card__body">
+                <!-- Vitals visual summary -->
+                <div class="vitals-grid">
+                  <div class="vital-card vital-card--alert">
+                    <div class="vital-card__label">Glucosa</div>
+                    <div class="vital-card__value vital-card__value--alert">340</div>
+                    <div class="vital-card__unit">mg/dL ⚠</div>
+                  </div>
+                  <div class="vital-card">
+                    <div class="vital-card__label">Presión</div>
+                    <div class="vital-card__value">130/85</div>
+                    <div class="vital-card__unit">mmHg</div>
+                  </div>
+                  <div class="vital-card">
+                    <div class="vital-card__label">Pulso</div>
+                    <div class="vital-card__value">88</div>
+                    <div class="vital-card__unit">bpm</div>
+                  </div>
+                  <div class="vital-card">
+                    <div class="vital-card__label">Temp.</div>
+                    <div class="vital-card__value">36.8</div>
+                    <div class="vital-card__unit">°C</div>
+                  </div>
+                </div>
+
+                <div class="form-row" style="margin-bottom:10px">
+                  <div class="form-group">
+                    <label class="form-label">Glucosa (mg/dL) <span class="required">*</span></label>
+                    <input class="form-input form-input--error" value="340">
+                    <span class="form-helper form-helper--error">⚠ Valor crítico — normal: 70–130</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Presión arterial <span class="required">*</span></label>
+                    <input class="form-input form-input--filled" value="130/85 mmHg">
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom:4px">
+                  <div class="form-group">
+                    <label class="form-label">Frecuencia cardíaca</label>
+                    <input class="form-input form-input--filled" value="88 bpm">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Temperatura</label>
+                    <input class="form-input form-input--filled" value="36.8 °C">
+                  </div>
+                </div>
+              </div>
+              <div class="form-footer">
+                <span class="form-footer__left"><i class="pi pi-exclamation-circle" style="color:var(--hp-error);margin-right:4px"></i>Revisar valor de glucosa</span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn--ghost" onclick="goTo(3)"><i class="pi pi-arrow-left"></i> Atrás</button>
+                  <button class="btn btn--primary" onclick="goTo(5)">Continuar <i class="pi pi-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANTALLA 5 — DIAGNÓSTICO Y RESUMEN
+    ══════════════════════════════════ -->
+    <div class="screen-wrap" id="screen-5">
+      <div class="screen-label">Pantalla 5 · Diagnóstico y resumen</div>
+      <div class="device">
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link app-navbar__link--active">Nueva consulta</span>
+          </div>
+          <div class="app-navbar__actions"><div class="app-avatar">DR</div></div>
+        </div>
+        <div class="app-layout">
+          <div class="app-sidebar">
+            <div class="app-sidebar__section">Principal</div>
+            <div class="app-sidebar__item app-sidebar__item--active"><i class="pi pi-plus"></i> Nueva consulta</div>
+          </div>
+          <div class="app-content">
+            <div class="breadcrumb">
+              <span>Inicio</span><span class="breadcrumb__sep">›</span>
+              <span>Nueva consulta</span><span class="breadcrumb__sep">›</span>
+              <span class="breadcrumb__active">Diagnóstico</span>
+            </div>
+            <div class="progress-steps">
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Paciente</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Motivo</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--done"><i class="pi pi-check" style="font-size:10px"></i></div><span class="prog-step__label prog-step__label--done">Signos</span></div>
+              <div class="prog-connector prog-connector--done"></div>
+              <div class="prog-step"><div class="prog-step__circle prog-step__circle--active">4</div><span class="prog-step__label prog-step__label--active">Diagnóstico</span></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <!-- Left: form -->
+              <div class="form-card">
+                <div class="form-card__header">
+                  <div class="form-card__icon"><i class="pi pi-file-edit" style="font-size:13px"></i></div>
+                  <div>
+                    <div class="form-card__title">Diagnóstico</div>
+                  </div>
+                </div>
+                <div class="form-card__body">
+                  <div class="form-group" style="margin-bottom:10px">
+                    <label class="form-label">Diagnóstico principal (CIE-10) <span class="required">*</span></label>
+                    <input class="form-input form-input--filled" value="E11 — Diabetes mellitus tipo 2">
+                  </div>
+                  <div class="form-group" style="margin-bottom:10px">
+                    <label class="form-label">Diagnóstico secundario</label>
+                    <input class="form-input form-input--filled" value="I10 — Hipertensión esencial">
+                  </div>
+                  <div class="form-group" style="margin-bottom:10px">
+                    <label class="form-label">Tratamiento indicado</label>
+                    <textarea class="form-textarea" style="height:52px">Ajuste de dosis de Metformina. Control en 4 semanas. Dieta hipocalórica estricta.</textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Requiere exámenes</label>
+                    <div class="check-group">
+                      <div class="check-item">
+                        <div class="check-box check-box--checked"><i class="pi pi-check" style="font-size:8px"></i></div>
+                        Hemoglobina glicosilada (HbA1c)
+                      </div>
+                      <div class="check-item">
+                        <div class="check-box check-box--checked"><i class="pi pi-check" style="font-size:8px"></i></div>
+                        Glucosa en ayunas
+                      </div>
+                      <div class="check-item">
+                        <div class="check-box"></div>
+                        Perfil lipídico
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: resumen -->
+              <div>
+                <div class="summary-section">
+                  <div class="summary-section__head"><i class="pi pi-list" style="font-size:12px"></i> Resumen de consulta</div>
+                  <div class="summary-row"><span class="summary-row__label">Paciente</span><span class="summary-row__value">María García López</span></div>
+                  <div class="summary-row"><span class="summary-row__label">Tipo</span><span class="summary-row__value">Control crónico</span></div>
+                  <div class="summary-row"><span class="summary-row__label">Fecha</span><span class="summary-row__value">20/05/2025 09:00</span></div>
+                  <div class="summary-row"><span class="summary-row__label">Glucosa</span><span class="summary-row__value summary-row__value--alert">340 mg/dL ⚠</span></div>
+                  <div class="summary-row"><span class="summary-row__label">Presión</span><span class="summary-row__value">130/85 mmHg</span></div>
+                  <div class="summary-row"><span class="summary-row__label">Diagnóstico</span><span class="summary-row__value">E11 · Diabetes t.2</span></div>
+                </div>
+
+                <div class="alert alert--warning">
+                  <i class="pi pi-exclamation-triangle alert__icon" style="color:#CCAA00"></i>
+                  <div>
+                    <div class="alert__title">Glucosa crítica</div>
+                    <div class="alert__desc">Considerar derivación urgente a endocrinología.</div>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="btn btn--ghost" onclick="goTo(4)" style="flex:1;justify-content:center"><i class="pi pi-arrow-left"></i> Atrás</button>
+                  <button class="btn btn--primary" onclick="goTo(6)" style="flex:1;justify-content:center">Guardar <i class="pi pi-check"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANTALLA 6 — CONFIRMACIÓN ÉXITO
+    ══════════════════════════════════ -->
+    <div class="screen-wrap" id="screen-6">
+      <div class="screen-label">Pantalla 6 · Registro guardado</div>
+      <div class="device">
+        <div class="app-navbar">
+          <div class="app-navbar__brand">
+            <div class="app-navbar__logo">HP</div>
+            <span class="app-navbar__name">HealthPro</span>
+          </div>
+          <div class="app-navbar__links">
+            <span class="app-navbar__link app-navbar__link--active">Nueva consulta</span>
+          </div>
+          <div class="app-navbar__actions"><div class="app-avatar">DR</div></div>
+        </div>
+        <div class="success-screen">
+          <div class="success-icon">
+            <i class="pi pi-check-circle"></i>
+          </div>
+          <div class="success-title">¡Consulta registrada!</div>
+          <div class="success-desc">
+            La consulta de <strong>María García López</strong> fue guardada exitosamente<br>
+            en el sistema. La historia clínica está actualizada.
+          </div>
+          <div class="success-id">CON-2025-05-0084</div>
+          <div class="success-actions">
+            <button class="btn btn--ghost" onclick="goTo(1)">
+              <i class="pi pi-home"></i> Volver al inicio
+            </button>
+            <button class="btn btn--primary">
+              <i class="pi pi-eye"></i> Ver historial
+            </button>
+            <button class="btn btn--ghost">
+              <i class="pi pi-download"></i> Descargar PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end stage -->
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <button class="ctrl-btn ctrl-btn--ghost" id="btnPrev" onclick="prev()">
+      <i class="pi pi-arrow-left"></i> Anterior
+    </button>
+    <span class="ctrl-step-info" id="ctrlLabel">Pantalla <span>1</span> de 6</span>
+    <button class="ctrl-btn ctrl-btn--primary" id="btnNext" onclick="next()">
+      Siguiente <i class="pi pi-arrow-right"></i>
+    </button>
+  </div>
+
+</div><!-- end shell -->
+
+<style>
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(117,123,200,.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(117,123,200,0); }
+}
+</style>
+
+<script>
+  const TOTAL = 6;
+  let current = 1;
+
+  const stepLabels = [
+    'Dashboard',
+    'Selección de paciente',
+    'Motivo de consulta',
+    'Signos vitales',
+    'Diagnóstico',
+    'Confirmación'
+  ];
+
+  // Build dots
+  const dotsEl = document.getElementById('stepDots');
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'step-dot';
+    d.title = stepLabels[i-1];
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    if (n < 1 || n > TOTAL) return;
+    // Hide current
+    document.getElementById('screen-' + current).classList.remove('active');
+    current = n;
+    // Show new
+    document.getElementById('screen-' + current).classList.add('active');
+    updateUI();
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  function updateUI() {
+    // Step counter
+    document.getElementById('stepNum').textContent = current;
+    document.getElementById('stepTotal').textContent = TOTAL;
+
+    // Control label
+    document.getElementById('ctrlLabel').innerHTML =
+      `<span>${current}</span> / ${TOTAL} · ${stepLabels[current-1]}`;
+
+    // Buttons
+    document.getElementById('btnPrev').disabled = current === 1;
+    document.getElementById('btnNext').disabled = current === TOTAL;
+    document.getElementById('btnNext').textContent = '';
+    document.getElementById('btnNext').innerHTML =
+      current === TOTAL - 1
+        ? 'Guardar <i class="pi pi-check"></i>'
+        : 'Siguiente <i class="pi pi-arrow-right"></i>';
+
+    // Dots
+    dotsEl.querySelectorAll('.step-dot').forEach((d, i) => {
+      d.className = 'step-dot';
+      if (i + 1 < current) d.classList.add('done');
+      else if (i + 1 === current) d.classList.add('active');
+    });
+  }
+
+  // Init
+  updateUI();
+</script>
+
+</body>
+</html>

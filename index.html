@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthPro Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/primeicons/primeicons.css">
+  <style>
+    :root {
+      --hp-primary-100: #757BC8;
+      --hp-primary-200: #8187DC;
+      --hp-primary-300: #8E94F2;
+      --hp-primary-400: #9FA0FF;
+      --hp-primary-500: #ADA7FF;
+      --hp-primary-600: #BBADFF;
+      --hp-primary-700: #CBB2FE;
+      --hp-primary-800: #DAB6FC;
+      --hp-primary-900: #DDBDFC;
+      --hp-primary-1000: #E0C3FD;
+      --hp-error: #FF686B;
+      --hp-warning: #FFEF9F;
+      --hp-success: #7BF18A;
+      --hp-neutral-0: #FFFFFF;
+      --hp-neutral-100: #F5F4F8;
+      --hp-neutral-200: #E2E0EB;
+      --hp-neutral-300: #9E9AAD;
+      --hp-neutral-400: #5C5870;
+      --hp-neutral-500: #1E1B2E;
+      --hp-font: 'Roboto Flex', sans-serif;
+      --hp-space-1: 4px;
+      --hp-space-2: 8px;
+      --hp-space-3: 12px;
+      --hp-space-4: 16px;
+      --hp-space-6: 24px;
+      --hp-space-8: 32px;
+      --hp-space-12: 48px;
+      --hp-space-16: 64px;
+      --hp-space-24: 96px;
+      --hp-radius-sm: 4px;
+      --hp-radius-md: 8px;
+      --hp-radius-lg: 12px;
+      --hp-radius-xl: 16px;
+      --hp-radius-full: 9999px;
+      --hp-shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --hp-shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+      --hp-shadow-lg: 0 8px 16px rgba(0,0,0,0.16);
+      --hp-shadow-xl: 0 16px 32px rgba(0,0,0,0.20);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--hp-font);
+      color: var(--hp-neutral-500);
+      background: var(--hp-neutral-0);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: var(--hp-space-4);
+      background: var(--hp-primary-300);
+      color: white;
+      padding: 8px 16px;
+      border-radius: var(--hp-radius-md);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top 200ms;
+    }
+    .skip-link:focus { top: var(--hp-space-4); }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 3px solid var(--hp-primary-400);
+      outline-offset: 2px;
+    }
+
+    /* ─── NAVBAR ─────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      background: var(--hp-neutral-0);
+      border-bottom: 1px solid var(--hp-neutral-200);
+      box-shadow: var(--hp-shadow-sm);
+      z-index: 100;
+      transition: background 300ms ease, box-shadow 300ms ease;
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: var(--hp-shadow-md);
+    }
+    .navbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--hp-space-8);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      text-decoration: none;
+    }
+    .navbar-logo-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--hp-primary-100);
+    }
+    .navbar-logo-tag {
+      font-size: 12px;
+      color: var(--hp-neutral-300);
+      margin-left: 8px;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: var(--hp-space-6);
+      list-style: none;
+    }
+    .navbar-links a {
+      text-decoration: none;
+      font-size: 15px;
+      color: var(--hp-neutral-400);
+      font-weight: 500;
+      transition: color 200ms;
+    }
+    .navbar-links a:hover,
+    .navbar-links a.active { color: var(--hp-primary-100); }
+    .navbar-links .nav-cta {
+      background: var(--hp-primary-100);
+      color: white !important;
+      border-radius: var(--hp-radius-md);
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: background 200ms, transform 200ms;
+    }
+    .navbar-links .nav-cta:hover {
+      background: var(--hp-primary-200);
+      transform: translateY(-1px);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--hp-radius-md);
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--hp-neutral-500);
+      transition: all 300ms ease;
+      border-radius: 2px;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: var(--hp-neutral-0);
+      border-bottom: 1px solid var(--hp-neutral-200);
+      box-shadow: var(--hp-shadow-md);
+      z-index: 99;
+      padding: var(--hp-space-4) var(--hp-space-6);
+      flex-direction: column;
+      gap: var(--hp-space-3);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      text-decoration: none;
+      font-size: 16px;
+      color: var(--hp-neutral-400);
+      font-weight: 500;
+      padding: var(--hp-space-2) 0;
+      border-bottom: 1px solid var(--hp-neutral-100);
+      transition: color 200ms;
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--hp-primary-100); }
+    .mobile-nav .mobile-cta {
+      background: var(--hp-primary-100);
+      color: white !important;
+      border-radius: var(--hp-radius-md);
+      padding: 12px 20px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: var(--hp-space-2);
+      border-bottom: none !important;
+    }
+
+    /* ─── HERO ───────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--hp-neutral-500) 0%, #2D2850 50%, var(--hp-primary-100) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--hp-space-24) var(--hp-space-8);
+      padding-top: calc(var(--hp-space-24) + 72px);
+    }
+    .hero-content { max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      border-radius: var(--hp-radius-full);
+      padding: 6px var(--hp-space-4);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: var(--hp-space-6);
+    }
+    .hero-title {
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1.0;
+      background: linear-gradient(90deg, white, var(--hp-primary-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--hp-space-2);
+    }
+    .hero-subtitle {
+      font-size: 80px;
+      font-weight: 300;
+      color: var(--hp-primary-400);
+      line-height: 1.0;
+      margin-bottom: var(--hp-space-8);
+    }
+    .hero-desc {
+      font-size: 18px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto var(--hp-space-8);
+    }
+    .hero-ctas {
+      display: flex;
+      gap: var(--hp-space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary-hero {
+      background: var(--hp-primary-300);
+      color: white;
+      border: none;
+      border-radius: var(--hp-radius-md);
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--hp-shadow-lg);
+      font-family: var(--hp-font);
+      transition: transform 200ms, box-shadow 200ms;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--hp-shadow-xl);
+    }
+    .btn-secondary-hero {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--hp-radius-md);
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--hp-font);
+      transition: background 200ms, transform 200ms;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary-hero:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: var(--hp-space-12);
+      justify-content: center;
+      margin-top: var(--hp-space-12);
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      display: block;
+      line-height: 1.1;
+    }
+    .hero-stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ─── SHARED SECTION STYLES ──────────────── */
+    .section-label {
+      display: inline-block;
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      border-radius: var(--hp-radius-full);
+      padding: 4px var(--hp-space-3);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: var(--hp-space-4);
+    }
+    .section-title {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--hp-neutral-500);
+      margin-bottom: var(--hp-space-6);
+      line-height: 1.2;
+    }
+    .section-title-white {
+      font-size: 40px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: var(--hp-space-6);
+      line-height: 1.2;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--hp-space-24) var(--hp-space-8);
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NOSOTROS ───────────────────────────── */
+    #nosotros { background: var(--hp-neutral-0); }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--hp-space-12);
+      align-items: start;
+    }
+    .nosotros-text p {
+      font-size: 16px;
+      color: var(--hp-neutral-400);
+      line-height: 1.6;
+      margin-bottom: var(--hp-space-4);
+    }
+    .team-card {
+      background: var(--hp-neutral-100);
+      border-radius: var(--hp-radius-lg);
+      padding: var(--hp-space-6);
+      border: 1px solid var(--hp-neutral-200);
+      margin-top: var(--hp-space-4);
+    }
+    .team-card-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--hp-neutral-500);
+      margin-bottom: var(--hp-space-3);
+    }
+    .team-member {
+      display: flex;
+      align-items: center;
+      gap: var(--hp-space-3);
+      margin-bottom: var(--hp-space-3);
+    }
+    .team-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--hp-primary-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .team-member-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--hp-neutral-500);
+    }
+    .team-member-code {
+      font-size: 12px;
+      color: var(--hp-neutral-300);
+    }
+    .team-teacher {
+      font-size: 13px;
+      color: var(--hp-neutral-400);
+      margin-top: var(--hp-space-3);
+      padding-top: var(--hp-space-3);
+      border-top: 1px solid var(--hp-neutral-200);
+    }
+    .team-university {
+      font-size: 12px;
+      color: var(--hp-neutral-300);
+      margin-top: 4px;
+    }
+
+    /* Card stack */
+    .card-stack {
+      position: relative;
+      height: 380px;
+    }
+    .stack-card {
+      position: absolute;
+      width: 100%;
+      border-radius: var(--hp-radius-xl);
+      transition: transform 300ms ease;
+    }
+    .stack-card-1 {
+      top: 20px; left: 10px; right: 10px;
+      height: 320px;
+      background: var(--hp-primary-1000);
+      transform: rotate(-6deg);
+      box-shadow: var(--hp-shadow-md);
+    }
+    .stack-card-2 {
+      top: 10px; left: 5px; right: 5px;
+      height: 320px;
+      background: white;
+      border: 1px solid var(--hp-neutral-200);
+      transform: rotate(-2deg);
+      box-shadow: var(--hp-shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--hp-space-4);
+      padding: var(--hp-space-6);
+    }
+    .stack-card-2-type {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--hp-neutral-500);
+      line-height: 1.2;
+    }
+    .stack-card-2-sub {
+      font-size: 13px;
+      color: var(--hp-neutral-300);
+    }
+    .stack-card-3 {
+      top: 0; left: 0; right: 0;
+      height: 340px;
+      background: var(--hp-neutral-500);
+      transform: rotate(2deg);
+      box-shadow: var(--hp-shadow-xl);
+      padding: var(--hp-space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: var(--hp-space-3);
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+    }
+    .card-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .card-color-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: var(--hp-space-3);
+    }
+    .card-type-sample {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .type-line-xl { font-size: 22px; font-weight: 900; color: white; line-height: 1; }
+    .type-line-lg { font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.8); }
+    .type-line-md { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.6); }
+    .type-line-sm { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.4); }
+
+    /* ─── DIRIGIDO ───────────────────────────── */
+    #principios { background: var(--hp-neutral-100); }
+    #dirigido { background: var(--hp-neutral-0); }
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--hp-space-6);
+    }
+    .audience-card {
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-lg);
+      border: 1px solid var(--hp-neutral-200);
+      box-shadow: var(--hp-shadow-sm);
+      padding: var(--hp-space-6);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .audience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--hp-shadow-md);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--hp-primary-1000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--hp-primary-100);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: var(--hp-space-4);
+      flex-shrink: 0;
+    }
+    .card-icon i {
+      font-size: 20px;
+      color: var(--hp-primary-100);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--hp-neutral-500);
+      margin-bottom: var(--hp-space-3);
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--hp-neutral-400);
+      line-height: 1.6;
+      margin-bottom: var(--hp-space-4);
+    }
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      border-radius: var(--hp-radius-full);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* ─── USOS ───────────────────────────────── */
+    #usos { background: var(--hp-neutral-0); }
+    .usos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--hp-space-8);
+      align-items: start;
+    }
+    .use-case-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hp-space-2);
+    }
+    .use-case-item {
+      border-left: 3px solid var(--hp-primary-300);
+      padding: var(--hp-space-4) var(--hp-space-6);
+      border-radius: 0 var(--hp-radius-md) var(--hp-radius-md) 0;
+      transition: background 200ms;
+    }
+    .use-case-item:nth-child(odd) { background: var(--hp-neutral-0); }
+    .use-case-item:nth-child(even) { background: var(--hp-neutral-100); }
+    .use-case-item:hover { background: var(--hp-primary-1000); }
+    .use-case-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hp-neutral-500);
+      margin-bottom: 4px;
+    }
+    .use-case-subtitle {
+      font-size: 13px;
+      color: var(--hp-neutral-400);
+      line-height: 1.5;
+    }
+    .feature-card {
+      background: linear-gradient(135deg, var(--hp-neutral-500), var(--hp-primary-100));
+      border-radius: var(--hp-radius-xl);
+      padding: var(--hp-space-8);
+      color: white;
+      position: sticky;
+      top: 90px;
+    }
+    .feature-card-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: var(--hp-space-4);
+    }
+    .feature-list {
+      list-style: none;
+    }
+    .feature-list li {
+      font-size: 15px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.9);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--hp-radius-full);
+      padding: 8px 16px;
+      font-size: 13px;
+      margin-top: var(--hp-space-6);
+    }
+
+    /* ─── VENTAJAS ───────────────────────────── */
+    #ventajas { background: var(--hp-neutral-100); }
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--hp-space-6);
+    }
+    .advantage-card {
+      background: var(--hp-neutral-0);
+      border-radius: var(--hp-radius-lg);
+      padding: var(--hp-space-6);
+      border: 1px solid var(--hp-neutral-200);
+      box-shadow: var(--hp-shadow-sm);
+      transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+    }
+    .advantage-card:hover {
+      border-color: var(--hp-primary-300);
+      box-shadow: var(--hp-shadow-md);
+      transform: translateY(-4px);
+    }
+    .advantage-pill {
+      display: inline-block;
+      background: var(--hp-primary-1000);
+      color: var(--hp-primary-100);
+      border-radius: var(--hp-radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+    .advantage-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--hp-neutral-500);
+      margin: 12px 0 8px;
+    }
+    .advantage-desc {
+      font-size: 14px;
+      color: var(--hp-neutral-400);
+      line-height: 1.6;
+    }
+
+    /* ─── BENCHMARK ──────────────────────────── */
+    .benchmark-section { background: var(--hp-neutral-0); }
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--hp-space-6);
+    }
+    .reference-card {
+      background: var(--hp-neutral-100);
+      border-radius: var(--hp-radius-lg);
+      padding: var(--hp-space-6);
+      text-align: center;
+      border: 1px solid var(--hp-neutral-200);
+      transition: box-shadow 200ms ease, transform 200ms ease;
+    }
+    .reference-card:hover {
+      box-shadow: var(--hp-shadow-md);
+      transform: translateY(-4px);
+    }
+    .reference-letter {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--hp-primary-100);
+      margin-bottom: var(--hp-space-3);
+      line-height: 1;
+    }
+    .reference-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hp-neutral-500);
+      margin-bottom: 4px;
+    }
+    .reference-company {
+      font-size: 13px;
+      color: var(--hp-neutral-300);
+      margin-bottom: var(--hp-space-3);
+    }
+    .reference-adopted {
+      font-size: 12px;
+      color: var(--hp-neutral-400);
+      line-height: 1.5;
+    }
+
+    /* ─── CTA FINAL ──────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--hp-neutral-500), var(--hp-primary-100));
+      padding: var(--hp-space-24) var(--hp-space-8);
+      text-align: center;
+    }
+    .cta-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: var(--hp-space-6);
+    }
+    .cta-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto var(--hp-space-8);
+      line-height: 1.6;
+    }
+    .btn-cta {
+      background: white;
+      color: var(--hp-primary-100);
+      border: none;
+      border-radius: var(--hp-radius-md);
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--hp-shadow-xl);
+      font-family: var(--hp-font);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer {
+      background: var(--hp-neutral-500);
+      padding: var(--hp-space-8);
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+    }
+    .footer-tagline {
+      font-size: 14px;
+      color: var(--hp-neutral-300);
+      margin-top: var(--hp-space-2);
+    }
+    .footer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: var(--hp-space-4) 0;
+    }
+    .footer-credits {
+      font-size: 13px;
+      color: var(--hp-neutral-300);
+    }
+    .footer-teacher {
+      font-size: 12px;
+      color: var(--hp-neutral-400);
+      margin-top: var(--hp-space-1);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 1024px) {
+      .cards-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nosotros-grid { gap: var(--hp-space-8); }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .desktop-nav { display: none; }
+
+      .hero { padding: calc(var(--hp-space-16) + 72px) var(--hp-space-6) var(--hp-space-16); min-height: 100svh; }
+      .hero-title, .hero-subtitle { font-size: 48px; }
+      .hero-stats { gap: var(--hp-space-6); }
+      .hero-stat-number { font-size: 24px; }
+
+      .container { padding: var(--hp-space-12) var(--hp-space-6); }
+      .section-title { font-size: 28px; }
+      .cta-title { font-size: 32px; }
+
+      .nosotros-grid { grid-template-columns: 1fr; }
+      .card-stack { display: none; }
+
+      .cards-grid-3 { grid-template-columns: 1fr; }
+      .cards-grid-2 { grid-template-columns: 1fr; }
+      .cards-grid-4 { grid-template-columns: 1fr; }
+
+      .usos-grid { grid-template-columns: 1fr; }
+      .feature-card { position: static; }
+
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .btn-primary-hero, .btn-secondary-hero { width: 100%; max-width: 320px; text-align: center; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero-title, .hero-subtitle { font-size: 60px; }
+      .cards-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .nosotros-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to main content -->
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Navegación principal">
+      <div class="navbar-inner">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;" aria-label="HealthPro Design System - Inicio">
+          <img src="Logo.jpeg" alt="HealthPro Design System logo" style="height:36px;width:36px;object-fit:contain;border-radius:6px;">
+          <span style="font-family:var(--hp-font);font-weight:700;font-size:20px;color:var(--hp-primary-100);">
+            HealthPro
+            <small style="font-size:12px;font-weight:400;color:var(--hp-neutral-300);margin-left:4px;">Design System</small>
+          </span>
+        </a>
+        <ul class="navbar-links desktop-nav" role="list">
+          <li><a href="#" class="nav-link active">Inicio</a></li>
+          <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+          <li><a href="#principios" class="nav-link">Principios</a></li>
+          <li><a href="#usos" class="nav-link">Usos</a></li>
+          <li><a href="#ventajas" class="nav-link">Ventajas</a></li>
+          <li><a href="docs.html" class="nav-cta" aria-label="Ver documentación del sistema">Ver documentación →</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+      <a href="#" onclick="closeMobileNav()">Inicio</a>
+      <a href="#nosotros" onclick="closeMobileNav()">Nosotros</a>
+      <a href="#principios" onclick="closeMobileNav()">Principios</a>
+      <a href="#usos" onclick="closeMobileNav()">Usos</a>
+      <a href="#ventajas" onclick="closeMobileNav()">Ventajas</a>
+      <a href="docs.html" class="mobile-cta">Ver documentación →</a>
+    </nav>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main id="main">
+
+    <!-- ── HERO ── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <img src="Logo.jpeg" alt="HealthPro Design System" style="width:180px;height:180px;object-fit:contain;border-radius:28px;background:rgba(255,255,255,0.1);padding:12px;margin:0 auto 28px;display:block;backdrop-filter:blur(10px);">
+        <span class="hero-badge">Sistema de Diseño · UDES 2026A</span>
+        <h1 id="hero-title" class="hero-title">HealthPro</h1>
+        <p class="hero-subtitle">Design System</p>
+        <p class="hero-desc">Un sistema de diseño completo orientado a aplicativos de salud digital, construido con principios de accesibilidad, consistencia visual y experiencia centrada en el usuario.</p>
+        <div class="hero-ctas">
+          <a href="docs.html" class="btn-primary-hero" aria-label="Ver documentación completa">Ver documentación →</a>
+          <a href="https://github.com" class="btn-secondary-hero" target="_blank" rel="noopener noreferrer" aria-label="Ver GitHub del proyecto (abre en nueva pestaña)">GitHub del proyecto</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="Estadísticas del sistema">
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" data-count="12" aria-label="12 componentes">0</span>
+            <span class="hero-stat-label">Componentes</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" data-count="300" data-suffix="+" aria-label="Más de 300 variantes">0</span>
+            <span class="hero-stat-label">Variantes</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" style="font-size:22px;" aria-label="Certificación WCAG 2.1">WCAG 2.1</span>
+            <span class="hero-stat-label">Accesibilidad</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" style="font-size:22px;" aria-label="Base de espaciado 4px">4px</span>
+            <span class="hero-stat-label">Base de espaciado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── QUIÉNES SOMOS ── -->
+    <section id="nosotros" aria-labelledby="nosotros-title">
+      <div class="container fade-in">
+        <span class="section-label">Sobre el proyecto</span>
+        <h2 id="nosotros-title" class="section-title">Diseñado para transformar la salud digital</h2>
+        <div class="nosotros-grid">
+          <div class="nosotros-text">
+            <p>HealthPro Design System surge como respuesta a los problemas de usabilidad presentes en muchas plataformas médicas, donde la complejidad de la información y la falta de claridad en las interfaces dificultan la interacción de los usuarios, especialmente aquellos con baja alfabetización digital o en situaciones de estrés clínico.</p>
+            <p>En entornos de salud, un diseño confuso no es solo una fricción técnica: puede traducirse en errores de registro, demoras en la atención y decisiones clínicas mal informadas. HealthPro propone un sistema de diseño coherente, accesible y centrado en las personas que operan estas plataformas a diario, desde el médico que consulta un historial hasta el paciente que gestiona su propia información.</p>
+            <div class="team-card">
+              <p class="team-card-title">Equipo de desarrollo</p>
+              <div class="team-member">
+                <div class="team-avatar" aria-hidden="true">KP</div>
+                <div>
+                  <p class="team-member-name">Karen Melissa Parada Páez</p>
+                  <p class="team-member-code">Cód: 01220371059</p>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="team-avatar" aria-hidden="true">JT</div>
+                <div>
+                  <p class="team-member-name">Johan Sebastián Tarazona Diaz</p>
+                  <p class="team-member-code">Cód: 01220371054</p>
+                </div>
+              </div>
+              <p class="team-teacher">Docente: Juan Diego Castellanos Donado</p>
+              <p class="team-university">Universidad de Santander · UDES · 2026A</p>
+            </div>
+          </div>
+          <div class="card-stack" aria-hidden="true">
+            <div class="stack-card stack-card-1"></div>
+            <div class="stack-card stack-card-2">
+              <div class="stack-card-2-type">Aa Bb Cc<br>01 02 03</div>
+              <div class="stack-card-2-sub">Roboto Flex · Type Scale</div>
+            </div>
+            <div class="stack-card stack-card-3">
+              <p class="card-label">Color System</p>
+              <p class="card-color-title">HealthPro Palette</p>
+              <div class="color-dots">
+                <div class="color-dot" style="background:#757BC8;" title="Primary 100"></div>
+                <div class="color-dot" style="background:#8E94F2;" title="Primary 300"></div>
+                <div class="color-dot" style="background:#9FA0FF;" title="Primary 400"></div>
+                <div class="color-dot" style="background:#ADA7FF;" title="Primary 500"></div>
+                <div class="color-dot" style="background:#CBB2FE;" title="Primary 700"></div>
+                <div class="color-dot" style="background:#E0C3FD;" title="Primary 1000"></div>
+                <div class="color-dot" style="background:#FF686B;" title="Error"></div>
+                <div class="color-dot" style="background:#7BF18A;" title="Success"></div>
+              </div>
+              <div class="card-type-sample">
+                <span class="type-line-xl">Heading XL</span>
+                <span class="type-line-lg">Heading LG</span>
+                <span class="type-line-md">Body Regular · 16px</span>
+                <span class="type-line-sm">Caption · 12px · #9E9AAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRINCIPIOS DE DISEÑO ── -->
+    <section id="principios" aria-labelledby="principios-title">
+      <div class="container fade-in">
+        <span class="section-label">Principios de diseño</span>
+        <h2 id="principios-title" class="section-title">Las decisiones detrás del sistema</h2>
+        <p style="font-size:16px;color:var(--hp-neutral-400);line-height:1.6;max-width:640px;margin-bottom:var(--hp-space-8)">Cada componente, token y patrón de HealthPro responde a uno o más de estos principios. No son decorativos: son las restricciones que guían cada decisión de diseño.</p>
+        <div class="cards-grid-3" style="row-gap:var(--hp-space-4)">
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-300)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-th-large"></i></div>
+            <h3 class="card-title" style="font-size:16px">Reducción de carga cognitiva</h3>
+            <p class="card-desc">Las interfaces médicas presentan información densa y crítica. HealthPro organiza el contenido en jerarquías claras, agrupa datos relacionados y elimina elementos visuales que no aportan significado, para que el usuario encuentre lo que necesita sin esfuerzo adicional.</p>
+          </article>
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-300)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-eye"></i></div>
+            <h3 class="card-title" style="font-size:16px">Accesibilidad universal</h3>
+            <p class="card-desc">El sistema cumple WCAG 2.1 AA en contraste, tamaño de área táctil y navegación por teclado. Está diseñado para funcionar correctamente con lectores de pantalla y para usuarios con baja alfabetización digital, condiciones de estrés o movilidad reducida.</p>
+          </article>
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-300)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-stop"></i></div>
+            <h3 class="card-title" style="font-size:16px">Minimalismo funcional</h3>
+            <p class="card-desc">Cada elemento que aparece en pantalla tiene una razón de ser. Se prescinde de la decoración innecesaria para dar protagonismo a la información clínica. Un diseño limpio reduce los errores de lectura y acelera la toma de decisiones en entornos de alta presión.</p>
+          </article>
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-500)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-link"></i></div>
+            <h3 class="card-title" style="font-size:16px">Consistencia visual</h3>
+            <p class="card-desc">Los mismos patrones, colores y comportamientos se repiten a lo largo de todo el sistema. Cuando un botón, un campo o una alerta se comportan siempre igual, el usuario desarrolla un modelo mental estable que reduce la curva de aprendizaje y los errores de interacción.</p>
+          </article>
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-500)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-bolt"></i></div>
+            <h3 class="card-title" style="font-size:16px">Retroalimentación constante</h3>
+            <p class="card-desc">Cada acción del usuario recibe una respuesta inmediata y clara: estados de hover, loading, error y éxito están definidos para todos los componentes. En salud, la ausencia de feedback puede interpretarse como fallo del sistema, con consecuencias clínicas reales.</p>
+          </article>
+
+          <article class="audience-card" style="border-top:3px solid var(--hp-primary-500)">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-shield"></i></div>
+            <h3 class="card-title" style="font-size:16px">Prevención de errores</h3>
+            <p class="card-desc">El sistema está diseñado para hacer lo correcto más fácil que lo incorrecto. Validaciones inline, confirmaciones antes de acciones destructivas, alertas de valores críticos fuera de rango y campos con tipo de dato adecuado reducen el margen de error humano en el registro clínico.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── A QUIÉN VA DIRIGIDO ── -->
+    <section id="dirigido" aria-labelledby="dirigido-title">
+      <div class="container fade-in">
+        <span class="section-label">Público objetivo</span>
+        <h2 id="dirigido-title" class="section-title">Construido para quienes cuidan la salud</h2>
+        <div class="cards-grid-3">
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-code"></i></div>
+            <h3 class="card-title">Desarrolladores de software</h3>
+            <p class="card-desc">Equipos que construyen o mantienen aplicaciones hospitalarias, HIS, apps de telemedicina o plataformas de gestión clínica.</p>
+            <div class="tags-row" aria-label="Tecnologías compatibles">
+              <span class="tag">React</span>
+              <span class="tag">Vue</span>
+              <span class="tag">Angular</span>
+              <span class="tag">Flutter</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-palette"></i></div>
+            <h3 class="card-title">Diseñadores UX/UI</h3>
+            <p class="card-desc">Profesionales que diseñan interfaces para el sector salud y necesitan un sistema visual coherente, accesible y documentado.</p>
+            <div class="tags-row">
+              <span class="tag">Figma</span>
+              <span class="tag">Accesibilidad</span>
+              <span class="tag">WCAG 2.1</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-building"></i></div>
+            <h3 class="card-title">Instituciones de salud</h3>
+            <p class="card-desc">Hospitales, clínicas y empresas de salud digital que requieren estandarizar la experiencia visual de sus plataformas.</p>
+            <div class="tags-row">
+              <span class="tag">HIS</span>
+              <span class="tag">EMR</span>
+              <span class="tag">Telemedicina</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-graduation-cap"></i></div>
+            <h3 class="card-title">Estudiantes e investigadores</h3>
+            <p class="card-desc">Comunidad académica que estudia diseño de interfaces, accesibilidad digital o sistemas de información en salud.</p>
+            <div class="tags-row">
+              <span class="tag">HCI</span>
+              <span class="tag">IHC</span>
+              <span class="tag">Investigación</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-bolt"></i></div>
+            <h3 class="card-title">Startups de healthtech</h3>
+            <p class="card-desc">Empresas emergentes que necesitan acelerar el desarrollo de sus productos digitales con un sistema de diseño listo para usar.</p>
+            <div class="tags-row">
+              <span class="tag">Startup</span>
+              <span class="tag">MVP</span>
+              <span class="tag">SaaS</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <div class="card-icon" aria-hidden="true"><i class="pi pi-check-circle"></i></div>
+            <h3 class="card-title">Equipos de QA y accesibilidad</h3>
+            <p class="card-desc">Equipos que validan la calidad y accesibilidad de interfaces, usando los criterios WCAG 2.1 documentados en cada componente.</p>
+            <div class="tags-row">
+              <span class="tag">Testing</span>
+              <span class="tag">A11y</span>
+              <span class="tag">WCAG</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── POSIBLES USOS ── -->
+    <section id="usos" aria-labelledby="usos-title">
+      <div class="container fade-in">
+        <span class="section-label">Casos de uso</span>
+        <h2 id="usos-title" class="section-title">¿En qué sistemas puede aplicarse?</h2>
+        <div class="usos-grid">
+          <div class="use-case-list">
+            <div class="use-case-item">
+              <p class="use-case-title">Historia Clínica Electrónica (HCE / EMR)</p>
+              <p class="use-case-subtitle">Registro y visualización de datos clínicos del paciente con jerarquía visual clara</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Sistemas de Agendamiento Médico</p>
+              <p class="use-case-subtitle">Formularios, calendarios y flujos de citas con prevención de errores integrada</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Dashboards de Monitoreo Clínico</p>
+              <p class="use-case-subtitle">Visualización de signos vitales y alertas con códigos de color semánticos</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Aplicaciones de Telemedicina</p>
+              <p class="use-case-subtitle">Interfaces adaptadas a móvil con accesibilidad táctil (WCAG 2.5.5)</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Portales de Pacientes</p>
+              <p class="use-case-subtitle">Experiencias simplificadas para usuarios no técnicos con navegación intuitiva</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Sistemas de Farmacia Hospitalaria</p>
+              <p class="use-case-subtitle">Tablas de medicamentos con estados clínicos y alertas de interacción</p>
+            </div>
+            <div class="use-case-item">
+              <p class="use-case-title">Plataformas de Gestión de Laboratorio</p>
+              <p class="use-case-subtitle">Resultados con indicadores visuales de criticidad y rangos de referencia</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-card-title">Adaptable a cualquier plataforma</h3>
+            <ul class="feature-list" aria-label="Plataformas compatibles">
+              <li>✓ Web (React, Vue, Angular)</li>
+              <li>✓ Mobile (React Native, Flutter)</li>
+              <li>✓ Design (Figma, Sketch)</li>
+              <li>✓ Documentación (Storybook)</li>
+            </ul>
+            <span class="feature-badge">Tokens en JSON exportable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VENTAJAS ── -->
+    <section id="ventajas" aria-labelledby="ventajas-title">
+      <div class="container fade-in">
+        <span class="section-label">Por qué HealthPro</span>
+        <h2 id="ventajas-title" class="section-title">Ventajas del sistema</h2>
+        <div class="cards-grid-2">
+
+          <article class="advantage-card">
+            <span class="advantage-pill">WCAG 2.1</span>
+            <h3 class="advantage-title">Accesibilidad de nivel AA</h3>
+            <p class="advantage-desc">Cada componente incluye criterios WCAG 2.1 verificados: contraste mínimo 4.5:1, áreas táctiles de 44px, focus visible, roles ARIA y navegación por teclado.</p>
+          </article>
+
+          <article class="advantage-card">
+            <span class="advantage-pill">12 comp</span>
+            <h3 class="advantage-title">Biblioteca de 12 componentes</h3>
+            <p class="advantage-desc">Button, Text Field, Select, Checkbox, Radio Button, Modal, Card, Table, Navbar, Sidebar, Alert y Form — todos documentados con variantes, estados, anatomía y ejemplos aplicados.</p>
+          </article>
+
+          <article class="advantage-card">
+            <span class="advantage-pill">300+</span>
+            <h3 class="advantage-title">Más de 300 variantes en Figma</h3>
+            <p class="advantage-desc">Sistema de componentes con propiedades dinámicas en Figma, variables vinculadas y Prime Icons integrados. Listo para prototipado de alta fidelidad.</p>
+          </article>
+
+          <article class="advantage-card">
+            <span class="advantage-pill">4px</span>
+            <h3 class="advantage-title">Sistema de espaciado consistente</h3>
+            <p class="advantage-desc">Base de 4px con multiplicadores que garantiza alineación perfecta en cualquier pantalla. Compatible con densidades 1x, 1.5x, 2x y 3x.</p>
+          </article>
+
+          <article class="advantage-card">
+            <span class="advantage-pill">JSON</span>
+            <h3 class="advantage-title">Design tokens exportables</h3>
+            <p class="advantage-desc">Variables de color, tipografía, espaciado, radios y sombras exportables en JSON para integración directa con código CSS, Tailwind o Style Dictionary.</p>
+          </article>
+
+          <article class="advantage-card">
+            <span class="advantage-pill">3 BP</span>
+            <h3 class="advantage-title">Grid responsive documentado</h3>
+            <p class="advantage-desc">Sistema de 12 columnas en desktop, 6 en tablet y 1 en móvil con margins y gutters definidos. Breakpoints basados en estándares de la industria.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BENCHMARK ── -->
+    <section class="benchmark-section" aria-labelledby="benchmark-title">
+      <div class="container fade-in">
+        <span class="section-label">Referentes</span>
+        <h2 id="benchmark-title" class="section-title">Inspirado en los mejores sistemas del mundo</h2>
+        <div class="cards-grid-4">
+
+          <article class="reference-card">
+            <div class="reference-letter" aria-hidden="true">M</div>
+            <h3 class="reference-name">Material Design</h3>
+            <p class="reference-company">Google</p>
+            <p class="reference-adopted">Grid 12 col · Tokens · Accesibilidad</p>
+          </article>
+
+          <article class="reference-card">
+            <div class="reference-letter" aria-hidden="true">C</div>
+            <h3 class="reference-name">Carbon</h3>
+            <p class="reference-company">IBM</p>
+            <p class="reference-adopted">Componentes complejos · Data tables · Accesibilidad AA</p>
+          </article>
+
+          <article class="reference-card">
+            <div class="reference-letter" aria-hidden="true">F</div>
+            <h3 class="reference-name">Fluent</h3>
+            <p class="reference-company">Microsoft</p>
+            <p class="reference-adopted">Motion · Adaptive layout · Dark mode</p>
+          </article>
+
+          <article class="reference-card">
+            <div class="reference-letter" aria-hidden="true">A</div>
+            <h3 class="reference-name">Atlassian Design System</h3>
+            <p class="reference-company">Atlassian</p>
+            <p class="reference-adopted">Design tokens · Figma vars · Component API</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA FINAL ── -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div style="max-width:800px;margin:0 auto;">
+        <h2 id="cta-title" class="cta-title">Explora la documentación completa</h2>
+        <p class="cta-subtitle">Más de 12 componentes documentados con variantes, estados, anatomía, accesibilidad y ejemplos aplicados al contexto de salud digital.</p>
+        <a href="docs.html" class="btn-cta" aria-label="Ver documentación completa del sistema">Ver documentación completa →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <img src="Logo.jpeg" alt="HealthPro" style="width:48px;height:48px;object-fit:contain;border-radius:10px;margin-bottom:12px;opacity:0.85;">
+      <p class="footer-logo">HealthPro Design System</p>
+    </div>
+    <p class="footer-tagline">Proyecto académico · IHC · UDES 2026A</p>
+    <div class="footer-divider" role="separator"></div>
+    <p class="footer-credits">Karen Parada · Johan Tarazona</p>
+    <p class="footer-teacher">Docente: Juan Diego Castellanos Donado</p>
+  </footer>
+
+  <script>
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      updateActiveNav();
+    }, { passive: true });
+
+    // ── Hamburger menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    // ── Active nav link ──
+    const sections = ['nosotros', 'usos', 'ventajas'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    function updateActiveNav() {
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 100) current = id;
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (current && href === '#' + current) link.classList.add('active');
+        if (!current && href === '#') link.classList.add('active');
+      });
+    }
+
+    // ── Count-up animation ──
+    function animateCount(el, target, suffix) {
+      const duration = 1500;
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(eased * target);
+        el.textContent = value + (suffix || '');
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    let countsStarted = false;
+    function startCounts() {
+      if (countsStarted) return;
+      countsStarted = true;
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        animateCount(el, target, suffix);
+      });
+    }
+
+    // ── Intersection Observer ──
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    // Start count-up when hero is visible (page load)
+    const heroObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) startCounts();
+    }, { threshold: 0.3 });
+    heroObserver.observe(document.querySelector('.hero'));
+
+    // Fallback: start on load
+    window.addEventListener('load', () => {
+      setTimeout(startCounts, 400);
+    });
+  </script>
+
+</body>
+</html>
